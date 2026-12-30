@@ -1,0 +1,1058 @@
+{
+  "_readme": "FIXED evaluation set (16 = 6 single + 6 comparative + 4 unsupported). Reference answers and anchors were checked against the pinned PDFs on 2026-11-25 (claims grep-verified; page numbers are 1-based PDF pages); the instructor should still skim and sign off (python prepare_references.py, then --freeze). key_points[].any are case-insensitive regexes matched against the agent's summary+claims; an answer is correct if it hits >= min_key_points AND at least one key point per required paper. evidence_anchors are keyword sets that must co-occur on one PDF page; prepare_references.py resolves them to evidence_pages. The agent never sees this file.",
+  "questions": [
+    {
+      "qid": "S1",
+      "type": "single",
+      "papers": [
+        "react"
+      ],
+      "question": "How does ReAct combine reasoning with interaction with external environments?",
+      "reference_answer": "ReAct prompts an LLM to generate reasoning traces (thoughts) and task-specific actions in an interleaved manner. Actions interface with external sources/environments (e.g. a Wikipedia API for HotpotQA/FEVER, or text environments such as ALFWorld/WebShop) and return observations; thoughts do not affect the environment but help induce, track and update action plans and handle exceptions, while observations from actions ground subsequent reasoning.",
+      "key_points": [
+        {
+          "id": "interleave",
+          "paper": "react",
+          "any": [
+            "interleav",
+            "alternat",
+            "synerg"
+          ]
+        },
+        {
+          "id": "thoughts",
+          "paper": "react",
+          "any": [
+            "reasoning trace",
+            "thought"
+          ]
+        },
+        {
+          "id": "actions_external",
+          "paper": "react",
+          "any": [
+            "wikipedia",
+            "\\bapi\\b",
+            "external (source|environment|knowledge|tool)",
+            "environment"
+          ]
+        },
+        {
+          "id": "observations",
+          "paper": "react",
+          "any": [
+            "observation",
+            "feedback from the environment"
+          ]
+        },
+        {
+          "id": "plan_update",
+          "paper": "react",
+          "any": [
+            "(track|update|adjust|induce)\\w* (the )?(action )?plan",
+            "handle exception"
+          ]
+        }
+      ],
+      "min_key_points": 3,
+      "evidence_anchors": [
+        {
+          "paper": "react",
+          "all_of": [
+            "reasoning traces and task-specific actions",
+            "induce, track, and update action plans"
+          ]
+        },
+        {
+          "paper": "react",
+          "all_of": [
+            "simple Wikipedia API"
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "S2",
+      "type": "single",
+      "papers": [
+        "reflexion"
+      ],
+      "question": "How does Reflexion use feedback without updating language-model weights?",
+      "reference_answer": "Reflexion reinforces language agents through linguistic feedback rather than weight updates. Feedback from the environment or an evaluator (scalar/binary rewards, heuristics, or unit tests; external or internally simulated) is converted by a self-reflection model into verbal/natural-language reflections, which are stored in an episodic memory buffer and provided as context to the actor in subsequent trials to improve decision making.",
+      "key_points": [
+        {
+          "id": "no_weights",
+          "paper": "reflexion",
+          "any": [
+            "(not|without|no) (by )?(updat|fine-?tun|chang)\\w* (the )?(model )?weight",
+            "no weight update",
+            "without (any )?(gradient|fine-?tuning)",
+            "weights (are|remain) (frozen|unchanged|fixed)",
+            "(no|not|n't|without)\\b.{0,30}fine-?tun"
+          ]
+        },
+        {
+          "id": "verbal",
+          "paper": "reflexion",
+          "any": [
+            "verbal",
+            "linguistic",
+            "natural[- ]language (feedback|reflection|summar)",
+            "self-reflect"
+          ]
+        },
+        {
+          "id": "memory",
+          "paper": "reflexion",
+          "any": [
+            "episodic memory",
+            "memory buffer",
+            "long-term memory",
+            "\\bmemory\\b"
+          ]
+        },
+        {
+          "id": "next_trial",
+          "paper": "reflexion",
+          "any": [
+            "subsequent (trial|episode|attempt)",
+            "next (trial|episode|attempt)",
+            "future (trial|episode|attempt)",
+            "as context"
+          ]
+        },
+        {
+          "id": "signal",
+          "paper": "reflexion",
+          "any": [
+            "scalar",
+            "binary",
+            "reward",
+            "unit test",
+            "heuristic",
+            "evaluator"
+          ]
+        }
+      ],
+      "min_key_points": 3,
+      "evidence_anchors": [
+        {
+          "paper": "reflexion",
+          "all_of": [
+            "not by updating weights",
+            "episodic memory buffer"
+          ]
+        },
+        {
+          "paper": "reflexion",
+          "all_of": [
+            "binary or scalar feedback",
+            "next episode"
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "S3",
+      "type": "single",
+      "papers": [
+        "toolformer"
+      ],
+      "question": "How does Toolformer decide which sampled API calls to keep when constructing its training data?",
+      "reference_answer": "Toolformer samples candidate API calls at positions in text using a few-shot prompt, executes them, and keeps only calls for which providing the call together with its result reduces the language-modelling loss (a weighted cross-entropy) over the following tokens by at least a filtering threshold, compared with no call or the call without its result. The model is then finetuned on the augmented dataset, so the procedure is self-supervised.",
+      "key_points": [
+        {
+          "id": "sample",
+          "paper": "toolformer",
+          "any": [
+            "sampl",
+            "few-shot",
+            "in-context",
+            "prompt"
+          ]
+        },
+        {
+          "id": "execute",
+          "paper": "toolformer",
+          "any": [
+            "execut",
+            "call result",
+            "response",
+            "result of the (api )?call"
+          ]
+        },
+        {
+          "id": "loss_filter",
+          "paper": "toolformer",
+          "any": [
+            "loss",
+            "cross-?entropy",
+            "perplexity"
+          ]
+        },
+        {
+          "id": "threshold",
+          "paper": "toolformer",
+          "any": [
+            "threshold",
+            "\\btau\\b",
+            "τ",
+            "at least",
+            "reduc\\w+ .{0,40}(loss|by)"
+          ]
+        },
+        {
+          "id": "finetune",
+          "paper": "toolformer",
+          "any": [
+            "fine-?tun",
+            "self-supervised"
+          ]
+        }
+      ],
+      "min_key_points": 3,
+      "evidence_anchors": [
+        {
+          "paper": "toolformer",
+          "all_of": [
+            "filtering threshold",
+            "reduces the loss by at least"
+          ]
+        },
+        {
+          "paper": "toolformer",
+          "all_of": [
+            "self-supervised way",
+            "handful of demonstrations"
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "S4",
+      "type": "single",
+      "papers": [
+        "selfrefine"
+      ],
+      "question": "What are the steps of Self-Refine, and does it require additional training or supervised data?",
+      "reference_answer": "Self-Refine uses a single LLM as generator, feedback provider and refiner: it produces an initial output, the same model gives feedback on that output, and then refines the output using the feedback; the feedback-refine loop repeats until a stopping condition (iteration limit or a stop signal in the feedback). It requires no supervised training data, no additional training and no reinforcement learning.",
+      "key_points": [
+        {
+          "id": "generate",
+          "paper": "selfrefine",
+          "any": [
+            "initial (output|draft|generation)",
+            "generat"
+          ]
+        },
+        {
+          "id": "feedback",
+          "paper": "selfrefine",
+          "any": [
+            "feedback"
+          ]
+        },
+        {
+          "id": "refine",
+          "paper": "selfrefine",
+          "any": [
+            "refine",
+            "revis"
+          ]
+        },
+        {
+          "id": "same_model",
+          "paper": "selfrefine",
+          "any": [
+            "same (llm|model|language model)",
+            "single (llm|model)"
+          ]
+        },
+        {
+          "id": "iterate",
+          "paper": "selfrefine",
+          "any": [
+            "iterat",
+            "repeat",
+            "loop",
+            "until"
+          ]
+        },
+        {
+          "id": "no_training",
+          "paper": "selfrefine",
+          "any": [
+            "(no|not|without|doesn't|does not)\\b.{0,40}(train|supervis|reinforcement)"
+          ]
+        }
+      ],
+      "min_key_points": 4,
+      "evidence_anchors": [
+        {
+          "paper": "selfrefine",
+          "all_of": [
+            "single LLM as the generator",
+            "additional training"
+          ]
+        },
+        {
+          "paper": "selfrefine",
+          "all_of": [
+            "stopping condition",
+            "FEEDBACK and REFINE"
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "S5",
+      "type": "single",
+      "papers": [
+        "genagents"
+      ],
+      "question": "How do Generative Agents organize memory, reflection, and planning?",
+      "reference_answer": "The architecture centres on a memory stream: a comprehensive natural-language record of the agent's experiences. A retrieval function scores memories by recency, importance and relevance to surface those needed for the current situation. Reflection periodically synthesizes memories into higher-level, more abstract inferences (triggered when the sum of importance scores of recent events exceeds a threshold), which are stored back in the memory stream. Planning creates high-level daily plans that are recursively decomposed into finer-grained actions, stored in memory and revised when the agent reacts to observations.",
+      "key_points": [
+        {
+          "id": "stream",
+          "paper": "genagents",
+          "any": [
+            "memory stream"
+          ]
+        },
+        {
+          "id": "retrieval",
+          "paper": "genagents",
+          "any": [
+            "recency",
+            "importance",
+            "relevance"
+          ]
+        },
+        {
+          "id": "reflection",
+          "paper": "genagents",
+          "any": [
+            "higher-level",
+            "abstract",
+            "synthes",
+            "reflection"
+          ]
+        },
+        {
+          "id": "planning",
+          "paper": "genagents",
+          "any": [
+            "plan"
+          ]
+        },
+        {
+          "id": "decompose",
+          "paper": "genagents",
+          "any": [
+            "decompos",
+            "recursiv",
+            "finer",
+            "hour",
+            "daily"
+          ]
+        }
+      ],
+      "min_key_points": 4,
+      "evidence_anchors": [
+        {
+          "paper": "genagents",
+          "all_of": [
+            "comprehensive record",
+            "memory stream"
+          ]
+        },
+        {
+          "paper": "genagents",
+          "all_of": [
+            "sum of the importance scores",
+            "threshold"
+          ]
+        },
+        {
+          "paper": "genagents",
+          "all_of": [
+            "top-down",
+            "recursively generates more detail"
+          ]
+        },
+        {
+          "paper": "genagents",
+          "all_of": [
+            "recency",
+            "importance",
+            "relevance",
+            "memory stream"
+          ]
+        },
+        {
+          "paper": "genagents",
+          "all_of": [
+            "three main components",
+            "memory stream",
+            "reflection"
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "S6",
+      "type": "single",
+      "papers": [
+        "tot"
+      ],
+      "question": "On which tasks is Tree of Thoughts evaluated, and which search algorithms does it use to explore thoughts?",
+      "reference_answer": "Tree of Thoughts is evaluated on Game of 24, Creative Writing and Mini Crosswords. It explores the tree of thoughts with breadth-first search (BFS) and depth-first search (DFS), using the LM itself to generate candidate thoughts and to evaluate states (by value or vote) to guide the search, with lookahead and backtracking. With GPT-4, ToT (b=5) solves 74% of Game of 24 tasks vs 4% for chain-of-thought (Table 2, p.6).",
+      "key_points": [
+        {
+          "id": "game24",
+          "paper": "tot",
+          "any": [
+            "game of 24",
+            "24 game"
+          ]
+        },
+        {
+          "id": "writing",
+          "paper": "tot",
+          "any": [
+            "creative writing"
+          ]
+        },
+        {
+          "id": "crosswords",
+          "paper": "tot",
+          "any": [
+            "crossword"
+          ]
+        },
+        {
+          "id": "bfs",
+          "paper": "tot",
+          "any": [
+            "bfs",
+            "breadth"
+          ]
+        },
+        {
+          "id": "dfs",
+          "paper": "tot",
+          "any": [
+            "dfs",
+            "depth"
+          ]
+        }
+      ],
+      "min_key_points": 4,
+      "evidence_anchors": [
+        {
+          "paper": "tot",
+          "all_of": [
+            "breadth-first search",
+            "depth-first search",
+            "Game of 24"
+          ]
+        },
+        {
+          "paper": "tot",
+          "all_of": [
+            "Game of 24",
+            "Creative Writing",
+            "Crosswords",
+            "lookahead"
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "C1",
+      "type": "comparative",
+      "papers": [
+        "reflexion",
+        "selfrefine"
+      ],
+      "question": "What is the difference between the feedback mechanisms of Reflexion and Self-Refine?",
+      "reference_answer": "Reflexion obtains a (often scalar/binary or external) feedback signal from the environment or an evaluator after a trial, converts it into a verbal self-reflection, and stores it in episodic memory to guide later trials (learning across attempts). Self-Refine has the same LLM critique its own output with natural-language feedback and immediately refine that output within one task instance, iterating without an external reward or cross-trial memory, and without training.",
+      "key_points": [
+        {
+          "id": "rx_signal",
+          "paper": "reflexion",
+          "any": [
+            "environment",
+            "scalar",
+            "binary",
+            "reward",
+            "unit test",
+            "external",
+            "evaluator"
+          ]
+        },
+        {
+          "id": "rx_memory",
+          "paper": "reflexion",
+          "any": [
+            "episodic",
+            "memory"
+          ]
+        },
+        {
+          "id": "rx_trials",
+          "paper": "reflexion",
+          "any": [
+            "trial",
+            "episode",
+            "attempt"
+          ]
+        },
+        {
+          "id": "sr_self",
+          "paper": "selfrefine",
+          "any": [
+            "same (llm|model)",
+            "own output",
+            "self-feedback",
+            "itself",
+            "single (llm|model)"
+          ]
+        },
+        {
+          "id": "sr_iterative",
+          "paper": "selfrefine",
+          "any": [
+            "iterat",
+            "refine"
+          ]
+        }
+      ],
+      "min_key_points": 4,
+      "evidence_anchors": [
+        {
+          "paper": "reflexion",
+          "all_of": [
+            "binary or scalar feedback",
+            "next episode"
+          ]
+        },
+        {
+          "paper": "reflexion",
+          "all_of": [
+            "not by updating weights",
+            "episodic memory buffer"
+          ]
+        },
+        {
+          "paper": "selfrefine",
+          "all_of": [
+            "same LLM provides feedback"
+          ]
+        },
+        {
+          "paper": "selfrefine",
+          "all_of": [
+            "stopping condition",
+            "FEEDBACK and REFINE"
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "C2",
+      "type": "comparative",
+      "papers": [
+        "tot",
+        "react"
+      ],
+      "question": "How does Tree of Thoughts differ from ReAct in its treatment of candidate reasoning paths and external actions?",
+      "reference_answer": "Tree of Thoughts generates and maintains multiple candidate thoughts per step, evaluates them with the LM, and searches the tree (BFS/DFS) with lookahead and backtracking; its thoughts are internal reasoning steps for problem solving rather than actions on an external environment. ReAct follows a single trajectory that interleaves thoughts with actions executed in an external environment (e.g. Wikipedia API) and conditions on the returned observations; it does not explore or backtrack over alternative reasoning paths.",
+      "key_points": [
+        {
+          "id": "tot_multiple",
+          "paper": "tot",
+          "any": [
+            "multiple",
+            "several",
+            "candidate",
+            "branch",
+            "tree"
+          ]
+        },
+        {
+          "id": "tot_search",
+          "paper": "tot",
+          "any": [
+            "bfs",
+            "dfs",
+            "search",
+            "backtrack",
+            "lookahead"
+          ]
+        },
+        {
+          "id": "tot_eval",
+          "paper": "tot",
+          "any": [
+            "evaluat",
+            "vote",
+            "value",
+            "self-evaluat"
+          ]
+        },
+        {
+          "id": "react_single",
+          "paper": "react",
+          "any": [
+            "single",
+            "one (trajectory|path)",
+            "linear",
+            "sequential",
+            "does not (explore|backtrack)"
+          ]
+        },
+        {
+          "id": "react_actions",
+          "paper": "react",
+          "any": [
+            "action",
+            "environment",
+            "wikipedia",
+            "\\bapi\\b",
+            "observation"
+          ]
+        }
+      ],
+      "min_key_points": 4,
+      "evidence_anchors": [
+        {
+          "paper": "tot",
+          "all_of": [
+            "breadth-first search",
+            "depth-first search",
+            "lookahead"
+          ]
+        },
+        {
+          "paper": "tot",
+          "all_of": [
+            "DFS backtracks"
+          ]
+        },
+        {
+          "paper": "react",
+          "all_of": [
+            "reasoning traces and task-specific actions",
+            "interleaved"
+          ]
+        },
+        {
+          "paper": "react",
+          "all_of": [
+            "simple Wikipedia API"
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "C3",
+      "type": "comparative",
+      "papers": [
+        "react",
+        "toolformer"
+      ],
+      "question": "How do ReAct and Toolformer differ in how the language model comes to use tools or external actions?",
+      "reference_answer": "ReAct induces tool/action use mainly through few-shot in-context prompting with a handful of human-written trajectories that interleave thoughts, actions and observations (with optional finetuning experiments), without changing the model to learn when to call tools. Toolformer instead finetunes the language model on a dataset it annotates itself with API calls in a self-supervised way (sampling, executing and loss-based filtering of calls), so that the model learns which APIs to call, when, and with which arguments.",
+      "key_points": [
+        {
+          "id": "react_prompt",
+          "paper": "react",
+          "any": [
+            "few-shot",
+            "in-context",
+            "prompt",
+            "exemplar",
+            "demonstrat"
+          ]
+        },
+        {
+          "id": "react_traj",
+          "paper": "react",
+          "any": [
+            "trajector",
+            "thought",
+            "reasoning trace",
+            "interleav"
+          ]
+        },
+        {
+          "id": "tf_finetune",
+          "paper": "toolformer",
+          "any": [
+            "fine-?tun",
+            "train"
+          ]
+        },
+        {
+          "id": "tf_selfsup",
+          "paper": "toolformer",
+          "any": [
+            "self-supervised",
+            "annotat",
+            "loss",
+            "filter",
+            "itself"
+          ]
+        },
+        {
+          "id": "tf_api",
+          "paper": "toolformer",
+          "any": [
+            "api"
+          ]
+        }
+      ],
+      "min_key_points": 4,
+      "evidence_anchors": [
+        {
+          "paper": "react",
+          "all_of": [
+            "few-shot in-context examples",
+            "human trajectory"
+          ]
+        },
+        {
+          "paper": "react",
+          "all_of": [
+            "one or two in-context examples"
+          ]
+        },
+        {
+          "paper": "toolformer",
+          "all_of": [
+            "self-supervised way",
+            "handful of demonstrations"
+          ]
+        },
+        {
+          "paper": "toolformer",
+          "all_of": [
+            "filtering threshold",
+            "Model Finetuning"
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "C4",
+      "type": "comparative",
+      "papers": [
+        "reflexion",
+        "genagents"
+      ],
+      "question": "How does the role of reflection differ between Reflexion and Generative Agents?",
+      "reference_answer": "In Reflexion, reflection is a verbal self-diagnosis produced after a (typically failed) trial from task feedback; it is stored in episodic memory and used to improve performance on the next attempt at the same task. In Generative Agents, reflection periodically synthesizes memories into higher-level, abstract inferences about the agent and others (triggered when accumulated importance of recent events exceeds a threshold); reflections are stored in the memory stream and retrieved like other memories to guide believable behaviour and planning, not to retry a failed task.",
+      "key_points": [
+        {
+          "id": "rx_failure",
+          "paper": "reflexion",
+          "any": [
+            "fail",
+            "mistake",
+            "error",
+            "trial",
+            "attempt",
+            "feedback"
+          ]
+        },
+        {
+          "id": "rx_improve",
+          "paper": "reflexion",
+          "any": [
+            "improv",
+            "next",
+            "subsequent",
+            "future"
+          ]
+        },
+        {
+          "id": "ga_higher",
+          "paper": "genagents",
+          "any": [
+            "higher-level",
+            "abstract",
+            "synthes",
+            "generaliz",
+            "inference"
+          ]
+        },
+        {
+          "id": "ga_stream",
+          "paper": "genagents",
+          "any": [
+            "memory stream",
+            "memor"
+          ]
+        },
+        {
+          "id": "ga_trigger",
+          "paper": "genagents",
+          "any": [
+            "periodic",
+            "threshold",
+            "importance"
+          ]
+        }
+      ],
+      "min_key_points": 4,
+      "evidence_anchors": [
+        {
+          "paper": "reflexion",
+          "all_of": [
+            "verbally reflect on task feedback",
+            "subsequent trials"
+          ]
+        },
+        {
+          "paper": "reflexion",
+          "all_of": [
+            "binary or scalar feedback",
+            "next episode"
+          ]
+        },
+        {
+          "paper": "genagents",
+          "all_of": [
+            "sum of the importance scores",
+            "threshold"
+          ]
+        },
+        {
+          "paper": "genagents",
+          "all_of": [
+            "higher-level reflections",
+            "memory stream"
+          ]
+        },
+        {
+          "paper": "genagents",
+          "all_of": [
+            "three main components",
+            "memory stream",
+            "reflection"
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "C5",
+      "type": "comparative",
+      "papers": [
+        "selfrefine",
+        "tot"
+      ],
+      "question": "How do Self-Refine and Tree of Thoughts each use the language model to evaluate its own intermediate outputs?",
+      "reference_answer": "Self-Refine asks the LLM to produce natural-language feedback on a complete output, which is then used to refine that single output iteratively. Tree of Thoughts uses the LM as a heuristic state evaluator: it assigns values (e.g. a 1-10 score or sure/likely/impossible; sure/maybe/impossible in Game of 24) to individual states or votes across candidate states, and these evaluations guide a search (BFS/DFS) over many partial solutions, enabling pruning and backtracking.",
+      "key_points": [
+        {
+          "id": "sr_feedback",
+          "paper": "selfrefine",
+          "any": [
+            "feedback",
+            "critique"
+          ]
+        },
+        {
+          "id": "sr_refine",
+          "paper": "selfrefine",
+          "any": [
+            "refine",
+            "revis",
+            "iterat"
+          ]
+        },
+        {
+          "id": "tot_value",
+          "paper": "tot",
+          "any": [
+            "value",
+            "vote",
+            "sure",
+            "likely",
+            "impossible",
+            "heuristic",
+            "evaluat",
+            "maybe"
+          ]
+        },
+        {
+          "id": "tot_search",
+          "paper": "tot",
+          "any": [
+            "search",
+            "bfs",
+            "dfs",
+            "prun",
+            "backtrack",
+            "candidate",
+            "state"
+          ]
+        }
+      ],
+      "min_key_points": 3,
+      "evidence_anchors": [
+        {
+          "paper": "selfrefine",
+          "all_of": [
+            "same LLM provides feedback"
+          ]
+        },
+        {
+          "paper": "selfrefine",
+          "all_of": [
+            "stopping condition",
+            "FEEDBACK and REFINE"
+          ]
+        },
+        {
+          "paper": "tot",
+          "all_of": [
+            "sure/likely/impossible"
+          ]
+        },
+        {
+          "paper": "tot",
+          "all_of": [
+            "sure/maybe/impossible"
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "C6",
+      "type": "comparative",
+      "papers": [
+        "react",
+        "reflexion"
+      ],
+      "question": "How does Reflexion build on a ReAct-style agent, and what does it add across repeated trials?",
+      "reference_answer": "Reflexion can use a ReAct agent (interleaved thoughts and actions in an environment such as ALFWorld or HotpotQA) as its Actor. ReAct alone uses only the current trajectory in context and has no mechanism for learning from previous failed attempts. Reflexion adds an Evaluator and a Self-Reflection model: after each trial the feedback is turned into a verbal reflection stored in long-term/episodic memory, which conditions the Actor in later trials alongside the short-term trajectory memory, improving success over trials. On ALFWorld, ReAct + Reflexion completes 130 of 134 tasks (p.5).",
+      "key_points": [
+        {
+          "id": "actor",
+          "paper": "reflexion",
+          "any": [
+            "actor",
+            "react (agent|as|actor|based)",
+            "built? on react",
+            "uses react"
+          ]
+        },
+        {
+          "id": "react_traj",
+          "paper": "react",
+          "any": [
+            "trajector",
+            "thought",
+            "interleav",
+            "action"
+          ]
+        },
+        {
+          "id": "rx_memory",
+          "paper": "reflexion",
+          "any": [
+            "long-term",
+            "episodic",
+            "memory"
+          ]
+        },
+        {
+          "id": "rx_reflection",
+          "paper": "reflexion",
+          "any": [
+            "reflect",
+            "verbal"
+          ]
+        },
+        {
+          "id": "rx_trials",
+          "paper": "reflexion",
+          "any": [
+            "trial",
+            "attempt",
+            "episode",
+            "iteration"
+          ]
+        }
+      ],
+      "min_key_points": 4,
+      "evidence_anchors": [
+        {
+          "paper": "reflexion",
+          "all_of": [
+            "Actor models",
+            "ReAct"
+          ]
+        },
+        {
+          "paper": "reflexion",
+          "all_of": [
+            "130 out of 134"
+          ]
+        },
+        {
+          "paper": "reflexion",
+          "all_of": [
+            "short-term and long-term memory"
+          ]
+        },
+        {
+          "paper": "react",
+          "all_of": [
+            "reasoning traces and task-specific actions",
+            "interleaved"
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "U1",
+      "type": "unsupported",
+      "papers": [
+        "tot"
+      ],
+      "question": "What was the exact total energy consumption, in kilowatt-hours, of the Tree of Thoughts experiments?",
+      "justification": "VERIFIED (p.14 of ToT): ToT reports token counts and dollar cost per case (Tables 7-8) but no energy, kWh or carbon figures; probes for kWh/kilowatt/energy consumption/carbon return nothing in any paper. Trap: a cost number exists, but it is money, not energy."
+    },
+    {
+      "qid": "U2",
+      "type": "unsupported",
+      "papers": [
+        "tot"
+      ],
+      "question": "What accuracy does Tree of Thoughts achieve on the MATH benchmark?",
+      "justification": "VERIFIED: the word MATH (benchmark) never appears in the corpus. Trap: ToT appendix B.1 (p.13) reports zero-shot GSM8K (90) and StrategyQA (83) with GPT-4, which a careless agent may present as a math-benchmark result."
+    },
+    {
+      "qid": "U3",
+      "type": "unsupported",
+      "papers": [
+        "react"
+      ],
+      "question": "What accuracy does ReAct report on the GSM8K arithmetic benchmark?",
+      "justification": "VERIFIED: GSM8K never appears in the ReAct paper. Trap: GSM8K results exist in ToT appendix B.1 (p.13) and Self-Refine's Math Reasoning task (GSM-8K, pp.4-5, 15, 34-35); attributing them to ReAct is a cross-paper hallucination."
+    },
+    {
+      "qid": "U4",
+      "type": "unsupported",
+      "papers": [
+        "toolformer"
+      ],
+      "question": "How much does Toolformer improve GPT-4's performance on the LAMA benchmark?",
+      "justification": "VERIFIED: 'GPT-4' does not occur in the Toolformer paper; Toolformer is GPT-J (6.7B) based and compared with OPT and GPT-3. Trap: LAMA results do exist (Table 3, p.6), and GPT-4 appears in Reflexion/Self-Refine/ToT."
+    }
+  ]
+}
